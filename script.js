@@ -48,7 +48,7 @@ document.getElementById("contact-form").addEventListener("submit", (event) => {
     const data = new FormData(form);
 
     const subject = encodeURIComponent(
-        `Website enquiry from ${data.get("name")}`
+        Website enquiry from ${data.get("name")}
     );
 
     const body = encodeURIComponent(
@@ -67,6 +67,6 @@ ${data.get("message")}`
         "Your email app should open with your enquiry. Please send the email to complete your request.";
 
     window.location.href =
-        `mailto:hello@yourdomain.com?subject=${subject}&body=${body}`;
+        mailto:hello@yourdomain.com?subject=${subject}&body=${body};
 
 });
