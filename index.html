@@ -20,6 +20,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="project.css">
 
     <script src="script.js" defer></script>
 </head>
@@ -36,7 +37,7 @@
         </span>
     </a>
 
-    <button class="menu-toggle" aria-label="Open navigation">☰</button>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 
     <nav class="nav">
         <a href="#home">Home</a>
@@ -220,78 +221,54 @@
         <div class="service-grid">
 
             <article class="service-card">
-
                 <div class="service-number">01</div>
-
                 <div class="service-icon">⌘</div>
-
                 <h3>Business Websites</h3>
-
                 <p>
                     Refined, responsive websites that introduce your
                     business, communicate your value and turn visitors
                     into meaningful enquiries.
                 </p>
-
                 <a href="#contact">Explore this service ↗</a>
-
             </article>
 
 
             <article class="service-card">
-
                 <div class="service-number">02</div>
-
                 <div class="service-icon">◇</div>
-
                 <h3>E-commerce Websites</h3>
-
                 <p>
                     Beautiful online shops with considered product
                     pages, intuitive shopping experiences and
                     convenient checkout functionality.
                 </p>
-
                 <a href="#contact">Explore this service ↗</a>
-
             </article>
 
 
             <article class="service-card">
-
                 <div class="service-number">03</div>
-
                 <div class="service-icon">✳</div>
-
                 <h3>Custom Web Design</h3>
-
                 <p>
                     Distinctive website designs shaped around your
                     brand identity, audience and the experience
                     you want your customers to remember.
                 </p>
-
                 <a href="#contact">Explore this service ↗</a>
-
             </article>
 
 
             <article class="service-card">
-
                 <div class="service-number">04</div>
-
                 <div class="service-icon">↗</div>
-
                 <h3>Website Care & SEO</h3>
-
                 <p>
                     Practical website support, on-page SEO foundations
                     and ongoing updates to help your digital presence
                     stay polished and current.
                 </p>
-
                 <a href="#contact">Explore this service ↗</a>
-
             </article>
 
         </div>
@@ -334,7 +311,9 @@
 
             <!-- PROJECT CONCEPT 01 -->
 
-            <article class="work-card work-jewel">
+            <a href="project.html?project=atelier"
+               class="work-card work-jewel"
+               aria-label="Explore Atelier Étoile luxury jewellery website concept">
 
                 <div class="work-visual">
 
@@ -361,13 +340,15 @@
 
                 </div>
 
-            </article>
+            </a>
 
 
 
             <!-- PROJECT CONCEPT 02 -->
 
-            <article class="work-card work-wellness">
+            <a href="project.html?project=soma"
+               class="work-card work-wellness"
+               aria-label="Explore Soma Wellness business website concept">
 
                 <div class="work-visual">
 
@@ -393,13 +374,15 @@
 
                 </div>
 
-            </article>
+            </a>
 
 
 
             <!-- PROJECT CONCEPT 03 -->
 
-            <article class="work-card work-creative">
+            <a href="project.html?project=form"
+               class="work-card work-creative"
+               aria-label="Explore Form and Field creative studio website concept">
 
                 <div class="work-visual">
 
@@ -425,7 +408,7 @@
 
                 </div>
 
-            </article>
+            </a>
 
         </div>
 
@@ -472,83 +455,55 @@
 
         <div class="steps">
 
-
             <article>
-
                 <span>01</span>
-
                 <div>
-
                     <h3>Discover</h3>
-
                     <p>
                         We get to know your business, audience,
                         goals and the details that make your
                         brand unique.
                     </p>
-
                 </div>
-
             </article>
 
 
-
             <article>
-
                 <span>02</span>
-
                 <div>
-
                     <h3>Design</h3>
-
                     <p>
                         We develop the visual direction, page
                         structure and customer experience
                         around your brand.
                     </p>
-
                 </div>
-
             </article>
 
 
-
             <article>
-
                 <span>03</span>
-
                 <div>
-
                     <h3>Develop</h3>
-
                     <p>
                         Your website comes to life with
                         responsive layouts, thoughtful features
                         and careful testing.
                     </p>
-
                 </div>
-
             </article>
 
 
-
             <article>
-
                 <span>04</span>
-
                 <div>
-
                     <h3>Launch</h3>
-
                     <p>
                         We prepare your website for launch
                         and guide you through the next steps
                         of your online journey.
                     </p>
-
                 </div>
-
             </article>
 
         </div>
@@ -632,7 +587,7 @@
                 <span>EMAIL</span>
 
                 <a href="mailto:hello@yourdomain.com">
-                    beecreativestudio82@gmail.com
+                    hello@yourdomain.com
                 </a>
 
             </div>
@@ -657,7 +612,7 @@
             id="contact-form"
             action="https://formspree.io/f/mrpkqaog"
             method="POST"
-         >
+        >
 
             <div class="form-row">
 
@@ -722,29 +677,12 @@
                         Choose a service
                     </option>
 
-                    <option>
-                        Business website
-                    </option>
-
-                    <option>
-                        E-commerce website
-                    </option>
-
-                    <option>
-                        Custom web design
-                    </option>
-
-                    <option>
-                        Website refresh
-                    </option>
-
-                    <option>
-                        SEO / website care
-                    </option>
-
-                    <option>
-                        Not sure yet
-                    </option>
+                    <option>Business website</option>
+                    <option>E-commerce website</option>
+                    <option>Custom web design</option>
+                    <option>Website refresh</option>
+                    <option>SEO / website care</option>
+                    <option>Not sure yet</option>
 
                 </select>
 
@@ -776,10 +714,8 @@
 
 
             <p class="form-hint">
-                <p class="form-hint">
-                    Thank you for your interest in Bee Atelier.
-                    We'll be in touch shortly after receiving your enquiry.
-                </p>
+                Thank you for your interest in Bee Atelier.
+                We'll be in touch shortly after receiving your enquiry.
             </p>
 
 
@@ -801,7 +737,6 @@
 
 <footer class="footer">
 
-
     <a class="brand footer-brand" href="#home">
 
         <span class="brand-mark">✳</span>
@@ -822,11 +757,8 @@
     <div class="footer-links">
 
         <a href="#services">Services</a>
-
         <a href="#work">Our Work</a>
-
         <a href="#about">About</a>
-
         <a href="#contact">Contact</a>
 
     </div>
