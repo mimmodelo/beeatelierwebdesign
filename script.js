@@ -1,52 +1,72 @@
-// CONTACT FORM - FORMSPREE
+// MOBILE NAVIGATION
 
-const contactForm = document.getElementById("contact-form");
-const formStatus = document.getElementById("form-status");
-const submitButton = contactForm.querySelector('button[type="submit"]');
+const menuButton = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
 
-contactForm.addEventListener("submit", async (event) => {
+menuButton.addEventListener("click", () => {
+
+    const isOpen = nav.classList.toggle("open");
+
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+
+    menuButton.textContent = isOpen ? "×" : "☰";
+
+});
+
+
+// CLOSE MENU AFTER CLICKING A LINK
+
+document.querySelectorAll(".nav a").forEach((link) => {
+
+    link.addEventListener("click", () => {
+
+        nav.classList.remove("open");
+
+        menuButton.setAttribute("aria-expanded", "false");
+
+        menuButton.textContent = "☰";
+
+    });
+
+});
+
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+// CONTACT FORM
+
+document.getElementById("contact-form").addEventListener("submit", (event) => {
 
     event.preventDefault();
 
-    const originalButtonText = submitButton.textContent;
+    const form = event.currentTarget;
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Sending...";
+    const data = new FormData(form);
 
-    formStatus.textContent = "";
+    const subject = encodeURIComponent(
+        Website enquiry from ${data.get("name")}
+    );
 
-    try {
+    const body = encodeURIComponent(
 
-        const response = await fetch(contactForm.action, {
-            method: "POST",
-            body: new FormData(contactForm),
-            headers: {
-                "Accept": "application/json"
-            }
-        });
+        `Name: ${data.get("name")}
+Email: ${data.get("email")}
+Business: ${data.get("business") || "Not provided"}
+Service: ${data.get("service") || "Not selected"}
 
-        if (response.ok) {
+Project details:
+${data.get("message")}`
 
-            formStatus.textContent =
-                "Thank you! Your enquiry has been sent successfully. We'll be in touch soon.";
+    );
 
-            contactForm.reset();
+    document.getElementById("form-status").textContent =
+        "Your email app should open with your enquiry. Please send the email to complete your request.";
 
-        } else {
-
-            formStatus.textContent =
-                "Sorry, we couldn't send your enquiry. Please try again.";
-
-        }
-
-    } catch (error) {
-
-        formStatus.textContent =
-            "Something went wrong. Please check your connection and try again.";
-
-    }
-
-    submitButton.disabled = false;
-    submitButton.textContent = originalButtonText;
+    window.location.href =
+        mailto:hello@yourdomain.com?subject=${subject}&body=${body};
 
 });
