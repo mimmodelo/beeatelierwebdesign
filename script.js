@@ -1,4 +1,5 @@
-// MOBILE NAVIGATION
+
+ // MOBILE NAVIGATION
 
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
@@ -37,36 +38,62 @@ document.getElementById("year").textContent =
     new Date().getFullYear();
 
 
-// CONTACT FORM
+// CONTACT FORM - FORMSUBMIT
 
-document.getElementById("contact-form").addEventListener("submit", (event) => {
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+const submitButton = contactForm.querySelector('button[type="submit"]');
+
+contactForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
-    const form = event.currentTarget;
+    const originalButtonText = submitButton.textContent;
 
-    const data = new FormData(form);
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
 
-    const subject = encodeURIComponent(
-        `Website enquiry from ${data.get("name")}`
-    );
+    const formData = new FormData(contactForm);
 
-    const body = encodeURIComponent(
+    formData.append("_subject", "New Website Enquiry - Bee Atelier");
+    formData.append("_captcha", "false");
+    formData.append("_template", "table");
 
-        `Name: ${data.get("name")}
-Email: ${data.get("email")}
-Business: ${data.get("business") || "Not provided"}
-Service: ${data.get("service") || "Not selected"}
+    try {
 
-Project details:
-${data.get("message")}`
+        const response = await fetch(
+            "https://formsubmit.co/ajax/YOUR_EMAIL@example.com",
+            {
+                method: "POST",
+                body: formData
+            }
+        );
 
-    );
+        const result = await response.json();
 
-    document.getElementById("form-status").textContent =
-        "Your email app should open with your enquiry. Please send the email to complete your request.";
+        if (result.success === "true" || result.success === true) {
 
-    window.location.href =
-        `mailto:hello@yourdomain.com?subject=${subject}&body=${body}`;
+            formStatus.textContent =
+                "Thank you! Your enquiry has been sent successfully. I'll be in touch soon.";
+
+            contactForm.reset();
+
+        } else {
+
+            throw new Error("Form submission failed.");
+
+        }
+
+    } catch (error) {
+
+        formStatus.textContent =
+            "Sorry, something went wrong. Please try again.";
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+
+    }
 
 });
