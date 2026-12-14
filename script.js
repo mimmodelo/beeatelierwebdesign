@@ -1,33 +1,25 @@
+
 // MOBILE NAVIGATION
 
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 
 menuButton.addEventListener("click", () => {
-
     const isOpen = nav.classList.toggle("open");
 
     menuButton.setAttribute("aria-expanded", String(isOpen));
-
     menuButton.textContent = isOpen ? "×" : "☰";
-
 });
 
 
 // CLOSE MENU AFTER CLICKING A LINK
 
 document.querySelectorAll(".nav a").forEach((link) => {
-
     link.addEventListener("click", () => {
-
         nav.classList.remove("open");
-
         menuButton.setAttribute("aria-expanded", "false");
-
         menuButton.textContent = "☰";
-
     });
-
 });
 
 
@@ -37,36 +29,55 @@ document.getElementById("year").textContent =
     new Date().getFullYear();
 
 
-// CONTACT FORM
+// CONTACT FORM - FORMSPREE
 
-document.getElementById("contact-form").addEventListener("submit", (event) => {
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+const submitButton = contactForm.querySelector('button[type="submit"]');
+
+contactForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
-    const form = event.currentTarget;
+    const originalButtonText = submitButton.textContent;
 
-    const data = new FormData(form);
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
 
-    const subject = encodeURIComponent(
-        Website enquiry from ${data.get("name")}
-    );
+    formStatus.textContent = "";
 
-    const body = encodeURIComponent(
+    try {
 
-        `Name: ${data.get("name")}
-Email: ${data.get("email")}
-Business: ${data.get("business") || "Not provided"}
-Service: ${data.get("service") || "Not selected"}
+        const response = await fetch(contactForm.action, {
+            method: "POST",
+            body: new FormData(contactForm),
+            headers: {
+                "Accept": "application/json"
+            }
+        });
 
-Project details:
-${data.get("message")}`
+        if (response.ok) {
 
-    );
+            formStatus.textContent =
+                "Thank you! Your enquiry has been sent successfully. We'll be in touch soon.";
 
-    document.getElementById("form-status").textContent =
-        "Your email app should open with your enquiry. Please send the email to complete your request.";
+            contactForm.reset();
 
-    window.location.href =
-        mailto:hello@yourdomain.com?subject=${subject}&body=${body};
+        } else {
+
+            formStatus.textContent =
+                "Sorry, we couldn't send your enquiry. Please try again.";
+
+        }
+
+    } catch (error) {
+
+        formStatus.textContent =
+            "Something went wrong. Please check your connection and try again.";
+
+    }
+
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
 
 });
