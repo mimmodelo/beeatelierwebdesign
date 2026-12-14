@@ -23,61 +23,81 @@ document.querySelectorAll(".nav a").forEach((link) => {
 });
 
 
-// AUTOMATIC COPYRIGHT YEAR
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+ // AUTOMATIC COPYRIGHT YEAR
+
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
 
 
 // CONTACT FORM - FORMSPREE
 
 const contactForm = document.getElementById("contact-form");
-const formStatus = document.getElementById("form-status");
-const submitButton = contactForm.querySelector('button[type="submit"]');
 
-contactForm.addEventListener("submit", async (event) => {
+if (contactForm) {
 
-    event.preventDefault();
+    const formStatus = document.getElementById("form-status");
+    const submitButton = contactForm.querySelector('button[type="submit"]');
 
-    const originalButtonText = submitButton.textContent;
+    contactForm.addEventListener("submit", async function (event) {
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Sending...";
+        // Prevent email app or default browser submission
+        event.preventDefault();
+        event.stopPropagation();
 
-    formStatus.textContent = "";
+        const originalButtonText = submitButton.textContent;
 
-    try {
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
 
-        const response = await fetch(contactForm.action, {
-            method: "POST",
-            body: new FormData(contactForm),
-            headers: {
-                "Accept": "application/json"
+        formStatus.textContent = "";
+
+        try {
+
+            const response = await fetch(
+                "https://formspree.io/f/mrpkqaog",
+                {
+                    method: "POST",
+                    body: new FormData(contactForm),
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
+
+            if (response.ok) {
+
+                formStatus.textContent =
+                    "Thank you! Your enquiry has been sent successfully. We'll be in touch soon.";
+
+                contactForm.reset();
+
+            } else {
+
+                const result = await response.json();
+
+                formStatus.textContent =
+                    result.errors
+                        ? result.errors.map(error => error.message).join(", ")
+                        : "Sorry, your enquiry could not be sent. Please try again.";
+
             }
-        });
 
-        if (response.ok) {
-
-            formStatus.textContent =
-                "Thank you! Your enquiry has been sent successfully. We'll be in touch soon.";
-
-            contactForm.reset();
-
-        } else {
+        } catch (error) {
 
             formStatus.textContent =
-                "Sorry, we couldn't send your enquiry. Please try again.";
+                "Unable to send your enquiry. Please check your internet connection and try again.";
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
 
         }
 
-    } catch (error) {
+    });
 
-        formStatus.textContent =
-            "Something went wrong. Please check your connection and try again.";
-
-    }
-
-    submitButton.disabled = false;
-    submitButton.textContent = originalButtonText;
-
-});
+}
